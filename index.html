@@ -1,457 +1,523 @@
 <!DOCTYPE html>
 <html lang="sq">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Galeria Ime</title>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: Arial, sans-serif;
-      background: #f6f3ee;
-      color: #222;
-      line-height: 1.6;
-    }
-
-    a {
-      text-decoration: none;
-      color: inherit;
-    }
-
-    img {
-      max-width: 100%;
-      display: block;
-    }
-
-    .container {
-      width: 90%;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    header {
-      position: sticky;
-      top: 0;
-      background: rgba(246, 243, 238, 0.96);
-      border-bottom: 1px solid #ddd;
-      z-index: 1000;
-      backdrop-filter: blur(8px);
-    }
-
-    .nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 18px 0;
-      gap: 20px;
-    }
-
-    .brand h1 {
-      font-size: 24px;
-    }
-
-    .brand p {
-      font-size: 13px;
-      color: #666;
-    }
-
-    .menu {
-      display: flex;
-      gap: 24px;
-      font-size: 15px;
-    }
-
-    .hero {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 40px;
-      align-items: center;
-      padding: 70px 0;
-    }
-
-    .hero h2 {
-      font-size: 52px;
-      line-height: 1.1;
-      margin-bottom: 20px;
-    }
-
-    .hero p {
-      color: #555;
-      margin-bottom: 24px;
-      font-size: 18px;
-    }
-
-    .eyebrow {
-      text-transform: uppercase;
-      letter-spacing: 3px;
-      color: #777;
-      font-size: 12px;
-      margin-bottom: 10px;
-    }
-
-    .buttons {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      padding: 14px 24px;
-      border-radius: 14px;
-      font-weight: bold;
-      display: inline-block;
-      transition: transform 0.2s ease, opacity 0.2s ease;
-    }
-
-    .btn:hover {
-      transform: translateY(-1px);
-      opacity: 0.95;
-    }
-
-    .btn-dark {
-      background: #222;
-      color: white;
-    }
-
-    .btn-light {
-      border: 1px solid #bbb;
-      background: white;
-    }
-
-    .hero img,
-    .about img {
-      width: 100%;
-      border-radius: 28px;
-      object-fit: cover;
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
-    }
-
-    .section-title {
-      margin-bottom: 30px;
-    }
-
-    .section-title p {
-      text-transform: uppercase;
-      letter-spacing: 3px;
-      color: #777;
-      font-size: 12px;
-      margin-bottom: 8px;
-    }
-
-    .section-title h3 {
-      font-size: 38px;
-      line-height: 1.2;
-    }
-
-    .gallery {
-      padding: 60px 0;
-    }
-
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 24px;
-    }
-
-    .card {
-      background: white;
-      border-radius: 24px;
-      overflow: hidden;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
-    }
-
-    .card img {
-      width: 100%;
-      height: 280px;
-      object-fit: cover;
-    }
-
-    .card-content {
-      padding: 18px;
-    }
-
-    .card-content h4 {
-      font-size: 22px;
-      margin-bottom: 8px;
-    }
-
-    .price {
-      display: inline-block;
-      background: #f0ece6;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 14px;
-      margin-bottom: 12px;
-    }
-
-    .meta {
-      color: #666;
-      font-size: 14px;
-    }
-
-    .card button {
-      width: 100%;
-      margin-top: 16px;
-      border: none;
-      background: #222;
-      color: white;
-      padding: 12px;
-      border-radius: 14px;
-      cursor: pointer;
-      font-weight: bold;
-    }
-
-    .about {
-      background: white;
-      padding: 70px 0;
-    }
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 40px;
-      align-items: center;
-    }
-
-    .about-text {
-      color: #555;
-      font-size: 18px;
-    }
-
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      margin-top: 28px;
-    }
-
-    .stat {
-      background: #f6f3ee;
-      padding: 20px;
-      border-radius: 20px;
-      text-align: center;
-    }
-
-    .stat h4 {
-      font-size: 28px;
-      margin-bottom: 6px;
-    }
-
-    .contact {
-      padding: 70px 0;
-    }
-
-    .contact-box {
-      background: #222;
-      color: white;
-      padding: 40px;
-      border-radius: 28px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.15);
-    }
-
-    .contact-box p {
-      color: #ddd;
-    }
-
-    .contact-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-      margin-top: 28px;
-    }
-
-    .contact-item {
-      background: rgba(255, 255, 255, 0.08);
-      padding: 20px;
-      border-radius: 20px;
-    }
-
-    .contact-item strong {
-      display: block;
-      margin-top: 8px;
-      font-size: 18px;
-      color: white;
-      word-break: break-word;
-    }
-
-    @media (max-width: 900px) {
-      .hero,
-      .about-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .hero h2 {
-        font-size: 38px;
-      }
-
-      .menu {
-        display: none;
-      }
-
-      .stats {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Galeria — Pikturat e Mia</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --cream: #f5f0e8;
+    --ink: #1a1814;
+    --gold: #b8965a;
+    --muted: #8a8070;
+    --surface: #eee9e0;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+    cursor: crosshair;
+  }
+  header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 3rem;
+    background: var(--cream);
+    border-bottom: 1px solid rgba(26,24,20,0.08);
+  }
+  .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 300;
+    letter-spacing: 0.08em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  nav { display: flex; gap: 2.5rem; }
+  nav a {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  nav a:hover { color: var(--ink); }
+  .hero {
+    padding: 140px 3rem 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: end;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 7vw, 7rem);
+    font-weight: 300;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+  }
+  .hero-title em { font-style: italic; color: var(--gold); }
+  .hero-sub {
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 2rem;
+    line-height: 2;
+  }
+  .hero-right { text-align: right; }
+  .hero-right p {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 320px;
+    margin-left: auto;
+  }
+  .scroll-hint {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 2rem;
+    justify-content: flex-end;
+    color: var(--muted);
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+  .scroll-hint::before {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+  }
+  .filter-bar {
+    max-width: 1400px;
+    margin: 0 auto 3rem;
+    padding: 0 3rem 2rem;
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    border-bottom: 1px solid rgba(26,24,20,0.08);
+  }
+  .filter-btn {
+    background: none;
+    border: 1px solid rgba(26,24,20,0.15);
+    color: var(--muted);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 0.5rem 1.2rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .filter-btn:hover, .filter-btn.active {
+    background: var(--ink);
+    color: var(--cream);
+    border-color: var(--ink);
+  }
+  .gallery {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 3rem 6rem;
+    columns: 3;
+    column-gap: 1.5rem;
+  }
+  @media (max-width: 900px) {
+    .gallery { columns: 2; padding: 0 1.5rem 4rem; }
+    .hero { grid-template-columns: 1fr; padding: 120px 1.5rem 60px; }
+    header { padding: 1.2rem 1.5rem; }
+    .filter-bar { padding: 0 1.5rem 1.5rem; }
+  }
+  @media (max-width: 540px) { .gallery { columns: 1; } }
+  .gallery-item {
+    break-inside: avoid;
+    margin-bottom: 1.5rem;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(24px);
+    animation: fadeUp 0.6s ease forwards;
+  }
+  @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+  .gallery-item:nth-child(1) { animation-delay: 0.05s; }
+  .gallery-item:nth-child(2) { animation-delay: 0.1s; }
+  .gallery-item:nth-child(3) { animation-delay: 0.15s; }
+  .gallery-item:nth-child(4) { animation-delay: 0.2s; }
+  .gallery-item:nth-child(5) { animation-delay: 0.25s; }
+  .gallery-item:nth-child(6) { animation-delay: 0.3s; }
+  .gallery-item:nth-child(7) { animation-delay: 0.35s; }
+  .gallery-item:nth-child(8) { animation-delay: 0.4s; }
+  .gallery-item:nth-child(9) { animation-delay: 0.45s; }
+  .gallery-item img {
+    width: 100%;
+    display: block;
+    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    object-fit: cover;
+  }
+  .gallery-item:hover img { transform: scale(1.04); }
+  .gallery-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(26,24,20,0.85) 0%, transparent 55%);
+    opacity: 0;
+    transition: opacity 0.4s;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 1.5rem;
+  }
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+  .gallery-overlay h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: #f5f0e8;
+    line-height: 1.3;
+  }
+  .gallery-overlay .cat {
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.3rem;
+    display: block;
+  }
+  .gallery-overlay .artist {
+    font-size: 0.6rem;
+    color: rgba(245,240,232,0.5);
+    margin-top: 0.2rem;
+    display: block;
+    font-style: italic;
+  }
+  .upload-section {
+    background: var(--surface);
+    border-top: 1px solid rgba(26,24,20,0.08);
+    padding: 5rem 3rem;
+    text-align: center;
+  }
+  .upload-section h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 300;
+    margin-bottom: 0.5rem;
+  }
+  .upload-section > p {
+    color: var(--muted);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    margin-bottom: 2rem;
+    text-transform: uppercase;
+  }
+  .drop-zone {
+    max-width: 500px;
+    margin: 0 auto;
+    border: 1px dashed rgba(26,24,20,0.25);
+    padding: 3rem 2rem;
+    transition: all 0.3s;
+    cursor: pointer;
+    position: relative;
+  }
+  .drop-zone:hover, .drop-zone.drag-over {
+    border-color: var(--gold);
+    background: rgba(184,150,90,0.05);
+  }
+  .drop-zone input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+  }
+  .drop-icon { width: 36px; height: 36px; margin: 0 auto 1rem; opacity: 0.3; }
+  .drop-zone p { font-size: 0.7rem; letter-spacing: 0.15em; color: var(--muted); margin: 0; text-transform: uppercase; }
+  .drop-zone strong { color: var(--gold); font-weight: 400; }
+  .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: rgba(26,24,20,0.96);
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox-img {
+    max-width: 82vw;
+    max-height: 82vh;
+    object-fit: contain;
+    box-shadow: 0 40px 100px rgba(0,0,0,0.5);
+  }
+  .lightbox-close {
+    position: absolute;
+    top: 1.5rem; right: 2rem;
+    background: none;
+    border: none;
+    color: var(--cream);
+    font-size: 1.8rem;
+    cursor: pointer;
+    opacity: 0.6;
+    transition: opacity 0.2s;
+    font-family: 'Cormorant Garamond', serif;
+  }
+  .lightbox-close:hover { opacity: 1; }
+  .lightbox-info {
+    position: absolute;
+    bottom: 2rem; left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    white-space: nowrap;
+  }
+  .lightbox-info h3 {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--cream);
+    font-weight: 300;
+    font-size: 1.3rem;
+  }
+  .lb-cat { color: var(--gold); font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; }
+  .lb-artist { color: rgba(245,240,232,0.5); font-size: 0.65rem; font-style: italic; margin-top: 3px; display: block; }
+  footer {
+    background: var(--ink);
+    color: rgba(245,240,232,0.4);
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+</style>
 </head>
 <body>
-  <header>
-    <div class="container nav">
-      <div class="brand">
-        <h1>Galeria Ime</h1>
-        <p>Piktura origjinale dhe porosi artistike</p>
-      </div>
-      <nav class="menu" aria-label="Navigimi kryesor">
-        <a href="#koleksioni">Koleksioni</a>
-        <a href="#rreth">Rreth meje</a>
-        <a href="#kontakt">Kontakt</a>
-      </nav>
+
+<header>
+  <a class="logo" href="#">Galeria</a>
+  <nav>
+    <a href="#gallery">Pikturat</a>
+    <a href="#upload">Shto Pikturë</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div>
+    <h1 class="hero-title">Arte &<br><em>Vizion</em></h1>
+    <p class="hero-sub">Galeria personale &nbsp;·&nbsp; Kryevepra të artit botëror</p>
+  </div>
+  <div class="hero-right">
+    <p>Çdo pikturë tregon një histori — një moment i ngrirë në ngjyrë dhe formë, i ruajtur përjetë.</p>
+    <div class="scroll-hint">Shfletoni koleksionin</div>
+  </div>
+</section>
+
+<div class="filter-bar" id="gallery">
+  <button class="filter-btn active" onclick="filterGallery('all',this)">Të gjitha</button>
+  <button class="filter-btn" onclick="filterGallery('portret',this)">Portrete</button>
+  <button class="filter-btn" onclick="filterGallery('peizazh',this)">Peizazhe</button>
+  <button class="filter-btn" onclick="filterGallery('abstrakt',this)">Abstrakte</button>
+  <button class="filter-btn" onclick="filterGallery('natyre',this)">Natyrë e qetë</button>
+  <button class="filter-btn" onclick="filterGallery('mitologji',this)">Mitologji</button>
+</div>
+
+<div class="gallery" id="galleryGrid">
+
+  <div class="gallery-item" data-cat="peizazh" onclick="openLightbox(this)">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg/1280px-Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg"
+         alt="Nata me Yje" style="height:300px;object-fit:cover;width:100%;">
+    <div class="gallery-overlay">
+      <span class="cat">Peizazh</span>
+      <h3>Nata me Yje</h3>
+      <span class="artist">Vincent van Gogh, 1889</span>
     </div>
-  </header>
+  </div>
 
-  <main>
-    <section class="container hero">
-      <div>
-        <p class="eyebrow">Art që flet me ngjyra</p>
-        <h2>Reklamo pikturat e tua me një faqe elegante online</h2>
-        <p>
-          Kjo faqe është ideale për të prezantuar pikturat e tua, për të tërhequr klientë të rinj
-          dhe për të shfaqur stilin tënd artistik në mënyrë profesionale.
-        </p>
-        <div class="buttons">
-          <a href="#koleksioni" class="btn btn-dark">Shiko koleksionin</a>
-          <a href="#kontakt" class="btn btn-light">Më kontakto</a>
-        </div>
-      </div>
-      <div>
-        <img
-          src="https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?auto=format&fit=crop&w=1400&q=80"
-          alt="Pikturë artistike"
-        />
-      </div>
-    </section>
+  <div class="gallery-item" data-cat="portret" onclick="openLightbox(this)">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/1665_Girl_with_a_Pearl_Earring.jpg/800px-1665_Girl_with_a_Pearl_Earring.jpg"
+         alt="Vajza me Vathë Perle" style="height:420px;object-fit:cover;width:100%;">
+    <div class="gallery-overlay">
+      <span class="cat">Portret</span>
+      <h3>Vajza me Vathë Perle</h3>
+      <span class="artist">Johannes Vermeer, 1665</span>
+    </div>
+  </div>
 
-    <section id="koleksioni" class="container gallery">
-      <div class="section-title">
-        <p>Koleksioni</p>
-        <h3>Pikturat e mia</h3>
-      </div>
+  <div class="gallery-item" data-cat="peizazh" onclick="openLightbox(this)">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Tsunami_by_hokusai_19th_century.jpg/1280px-Tsunami_by_hokusai_19th_century.jpg"
+         alt="Vala e Madhe" style="height:270px;object-fit:cover;width:100%;">
+    <div class="gallery-overlay">
+      <span class="cat">Peizazh</span>
+      <h3>Vala e Madhe e Kanagawa-s</h3>
+      <span class="artist">Katsushika Hokusai, 1831</span>
+    </div>
+  </div>
 
-      <div class="cards">
-        <div class="card">
-          <img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=1200&q=80" alt="Piktura Drita e Mëngjesit" />
-          <div class="card-content">
-            <span class="price">€450</span>
-            <h4>Drita e Mëngjesit</h4>
-            <p class="meta">Akrilik në kanavacë</p>
-            <p class="meta">80 x 60 cm</p>
-            <button type="button">Kërko informacion</button>
-          </div>
-        </div>
+  <div class="gallery-item" data-cat="mitologji" onclick="openLightbox(this)">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg/1280px-Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg"
+         alt="Lindja e Venusit" style="height:350px;object-fit:cover;width:100%;object-position:top;">
+    <div class="gallery-overlay">
+      <span class="cat">Mitologji</span>
+      <h3>Lindja e Venusit</h3>
+      <span class="artist">Sandro Botticelli, 1484–1486</span>
+    </div>
+  </div>
 
-        <div class="card">
-          <img src="https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?auto=format&fit=crop&w=1200&q=80" alt="Piktura Ngjyrat e Qytetit" />
-          <div class="card-content">
-            <span class="price">€700</span>
-            <h4>Ngjyrat e Qytetit</h4>
-            <p class="meta">Teknikë mikse</p>
-            <p class="meta">90 x 90 cm</p>
-            <button type="button">Kërko informacion</button>
-          </div>
-        </div>
+  <div class="gallery-item" data-cat="natyre" onclick="openLightbox(this)">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Vincent_van_Gogh_-_Field_with_Poppies_%281890%29.jpg/1024px-Vincent_van_Gogh_-_Field_with_Poppies_%281890%29.jpg"
+         alt="Fusha me Lule Kuq" style="height:290px;object-fit:cover;width:100%;">
+    <div class="gallery-overlay">
+      <span class="cat">Natyrë e qetë</span>
+      <h3>Fusha me Lule Kuq</h3>
+      <span class="artist">Vincent van Gogh, 1890</span>
+    </div>
+  </div>
 
-        <div class="card">
-          <img src="https://images.unsplash.com/photo-1578926375605-eaf7559b1458?auto=format&fit=crop&w=1200&q=80" alt="Piktura Ëndërr Blu" />
-          <div class="card-content">
-            <span class="price">€320</span>
-            <h4>Ëndërr Blu</h4>
-            <p class="meta">Akvarel</p>
-            <p class="meta">70 x 50 cm</p>
-            <button type="button">Kërko informacion</button>
-          </div>
-        </div>
-      </div>
-    </section>
+  <div class="gallery-item" data-cat="abstrakt" onclick="openLightbox(this)">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Vassily_Kandinsky%2C_1923_-_Composition_8%2C_huile_sur_toile_-_Kandinsky_Composition_8-compressed.jpg/1280px-Vassily_Kandinsky%2C_1923_-_Composition_8%2C_huile_sur_toile_-_Kandinsky_Composition_8-compressed.jpg"
+         alt="Kompozim VIII" style="height:270px;object-fit:cover;width:100%;">
+    <div class="gallery-overlay">
+      <span class="cat">Abstrakt</span>
+      <h3>Kompozim VIII</h3>
+      <span class="artist">Wassily Kandinsky, 1923</span>
+    </div>
+  </div>
 
-    <section id="rreth" class="about">
-      <div class="container about-grid">
-        <div>
-          <div class="section-title">
-            <p>Rreth meje</p>
-            <h3>Arti im është mënyra ime për të treguar histori</h3>
-          </div>
-          <p class="about-text">
-            Jam një artiste që krijoj punime me emocione, tekstura dhe ngjyra. Kjo faqe mund
-            të përdoret për të treguar stilin tënd, ekspozitat, porositë dhe veprat në shitje.
-          </p>
+  <div class="gallery-item" data-cat="portret" onclick="openLightbox(this)">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Rembrandt_van_Rijn_-_Self-Portrait_-_Google_Art_Project.jpg/800px-Rembrandt_van_Rijn_-_Self-Portrait_-_Google_Art_Project.jpg"
+         alt="Autoportret" style="height:390px;object-fit:cover;width:100%;">
+    <div class="gallery-overlay">
+      <span class="cat">Portret</span>
+      <h3>Autoportret</h3>
+      <span class="artist">Rembrandt van Rijn, 1659</span>
+    </div>
+  </div>
 
-          <div class="stats">
-            <div class="stat">
-              <h4>40+</h4>
-              <p>Punime të krijuara</p>
-            </div>
-            <div class="stat">
-              <h4>12</h4>
-              <p>Klientë privatë</p>
-            </div>
-            <div class="stat">
-              <h4>5</h4>
-              <p>Ekspozita</p>
-            </div>
-          </div>
-        </div>
-        <div>
-          <img
-            src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=1200&q=80"
-            alt="Studio artistike"
-          />
-        </div>
-      </div>
-    </section>
+  <div class="gallery-item" data-cat="peizazh" onclick="openLightbox(this)">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Claude_Monet_-_Water_Lilies_-_1906%2C_Ryerson.jpg/1280px-Claude_Monet_-_Water_Lilies_-_1906%2C_Ryerson.jpg"
+         alt="Lule Uji" style="height:280px;object-fit:cover;width:100%;">
+    <div class="gallery-overlay">
+      <span class="cat">Peizazh</span>
+      <h3>Lule Uji</h3>
+      <span class="artist">Claude Monet, 1906</span>
+    </div>
+  </div>
 
-    <section id="kontakt" class="contact container">
-      <div class="contact-box">
-        <div class="section-title">
-          <p>Kontakt</p>
-          <h3>Le të flasim për pikturën tënde të preferuar</h3>
-        </div>
-        <p>Për porosi, bashkëpunime ose blerje, më kontakto në email ose rrjete sociale.</p>
+  <div class="gallery-item" data-cat="natyre" onclick="openLightbox(this)">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Jan_Davidsz._de_Heem_-_Vase_of_Flowers_-_Google_Art_Project.jpg/800px-Jan_Davidsz._de_Heem_-_Vase_of_Flowers_-_Google_Art_Project.jpg"
+         alt="Vazo me Lule" style="height:400px;object-fit:cover;width:100%;">
+    <div class="gallery-overlay">
+      <span class="cat">Natyrë e qetë</span>
+      <h3>Vazo me Lule</h3>
+      <span class="artist">Jan Davidsz de Heem, 1660</span>
+    </div>
+  </div>
 
-        <div class="contact-grid">
-          <div class="contact-item">
-            <span>Email</span>
-            <strong>arti@galeriaime.com</strong>
-          </div>
-          <div class="contact-item">
-            <span>Instagram</span>
-            <strong>@galeriaime</strong>
-          </div>
-          <div class="contact-item">
-            <span>Telefon</span>
-            <strong>+355 69 000 0000</strong>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
+</div>
 
-  <!--
-  TEST:
-  1. Ruaje si index.html dhe hape direkt në browser: duhet të hapet pa error.
-  2. Publikoje në GitHub Pages: duhet të shfaqet si website statik.
-  3. Klikimi te menuja duhet të bëjë scroll te seksionet përkatëse.
-  4. Në ekran të vogël (<900px), layout duhet të bëhet me 1 kolonë dhe menuja të fshihet.
-  5. Duhet të shfaqen 3 karta pikturash me imazh, titull, çmim dhe përshkrim.
-  6. Të gjitha imazhet duhet të kenë atribut alt.
-  -->
+<section class="upload-section" id="upload">
+  <h2>Shto Pikturë</h2>
+  <p>Ngarko imazhet e punimeve tuaja</p>
+  <div class="drop-zone" id="dropZone">
+    <input type="file" accept="image/*" multiple id="fileInput" onchange="handleFiles(this.files)">
+    <svg class="drop-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+      <rect x="3" y="3" width="18" height="18" rx="1"/>
+      <circle cx="8.5" cy="8.5" r="1.5"/>
+      <polyline points="21 15 16 10 5 21"/>
+    </svg>
+    <p><strong>Kliko ose tërhiq</strong> imazhet këtu</p>
+    <p style="margin-top:0.5rem;font-size:0.6rem;opacity:0.6;">PNG, JPG, WEBP — max 20MB</p>
+  </div>
+</section>
+
+<footer>
+  &copy; 2025 &nbsp;·&nbsp; Galeria Personale &nbsp;·&nbsp; Të gjitha të drejtat e rezervuara
+</footer>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+  <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+  <img class="lightbox-img" id="lightboxImg" src="" alt="">
+  <div class="lightbox-info">
+    <span class="lb-cat" id="lightboxCat"></span>
+    <h3 id="lightboxTitle"></h3>
+    <span class="lb-artist" id="lightboxArtist"></span>
+  </div>
+</div>
+
+<script>
+  function filterGallery(cat, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.gallery-item').forEach(item => {
+      item.style.display = (cat === 'all' || item.dataset.cat === cat) ? '' : 'none';
+    });
+  }
+
+  function openLightbox(item) {
+    document.getElementById('lightboxImg').src = item.querySelector('img').src;
+    document.getElementById('lightboxTitle').textContent = item.querySelector('h3')?.textContent || '';
+    document.getElementById('lightboxCat').textContent = item.querySelector('.cat')?.textContent || '';
+    document.getElementById('lightboxArtist').textContent = item.querySelector('.artist')?.textContent || '';
+    document.getElementById('lightbox').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox(e) {
+    if (!e || e.target.classList.contains('lightbox') || e.target.classList.contains('lightbox-close')) {
+      document.getElementById('lightbox').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+  }
+
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox({}); });
+
+  function handleFiles(files) {
+    Array.from(files).forEach(file => {
+      if (!file.type.startsWith('image/')) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        const name = file.name.replace(/\.[^.]+$/, '').replace(/[-_]/g, ' ');
+        addToGallery(e.target.result, name);
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function addToGallery(src, name) {
+    const grid = document.getElementById('galleryGrid');
+    const h = [260,300,340,380,290][Math.floor(Math.random()*5)];
+    const div = document.createElement('div');
+    div.className = 'gallery-item';
+    div.dataset.cat = 'all';
+    div.onclick = function() { openLightbox(this); };
+    div.innerHTML = `<img src="${src}" alt="${name}" style="height:${h}px;object-fit:cover;width:100%;"><div class="gallery-overlay"><span class="cat">Punë personale</span><h3>${name}</h3><span class="artist">Koleksioni im</span></div>`;
+    div.style.cssText = 'opacity:0;transform:translateY(24px);';
+    grid.prepend(div);
+    setTimeout(() => {
+      div.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+      div.style.opacity = '1';
+      div.style.transform = 'translateY(0)';
+    }, 50);
+  }
+
+  const dz = document.getElementById('dropZone');
+  dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('drag-over'); });
+  dz.addEventListener('dragleave', () => dz.classList.remove('drag-over'));
+  dz.addEventListener('drop', e => { e.preventDefault(); dz.classList.remove('drag-over'); handleFiles(e.dataTransfer.files); });
+</script>
 </body>
 </html>
