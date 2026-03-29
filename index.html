@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Galeria Ime</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f6f3ee;
+      color: #222;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(246, 243, 238, 0.96);
+      border-bottom: 1px solid #ddd;
+      z-index: 1000;
+      backdrop-filter: blur(8px);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 0;
+      gap: 20px;
+    }
+
+    .brand h1 {
+      font-size: 24px;
+    }
+
+    .brand p {
+      font-size: 13px;
+      color: #666;
+    }
+
+    .menu {
+      display: flex;
+      gap: 24px;
+      font-size: 15px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+      padding: 70px 0;
+    }
+
+    .hero h2 {
+      font-size: 52px;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      color: #555;
+      margin-bottom: 24px;
+      font-size: 18px;
+    }
+
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: #777;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 14px 24px;
+      border-radius: 14px;
+      font-weight: bold;
+      display: inline-block;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      opacity: 0.95;
+    }
+
+    .btn-dark {
+      background: #222;
+      color: white;
+    }
+
+    .btn-light {
+      border: 1px solid #bbb;
+      background: white;
+    }
+
+    .hero img,
+    .about img {
+      width: 100%;
+      border-radius: 28px;
+      object-fit: cover;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+    }
+
+    .section-title {
+      margin-bottom: 30px;
+    }
+
+    .section-title p {
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: #777;
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+
+    .section-title h3 {
+      font-size: 38px;
+      line-height: 1.2;
+    }
+
+    .gallery {
+      padding: 60px 0;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+    }
+
+    .card img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 18px;
+    }
+
+    .card-content h4 {
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+
+    .price {
+      display: inline-block;
+      background: #f0ece6;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    .meta {
+      color: #666;
+      font-size: 14px;
+    }
+
+    .card button {
+      width: 100%;
+      margin-top: 16px;
+      border: none;
+      background: #222;
+      color: white;
+      padding: 12px;
+      border-radius: 14px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .about {
+      background: white;
+      padding: 70px 0;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .about-text {
+      color: #555;
+      font-size: 18px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 28px;
+    }
+
+    .stat {
+      background: #f6f3ee;
+      padding: 20px;
+      border-radius: 20px;
+      text-align: center;
+    }
+
+    .stat h4 {
+      font-size: 28px;
+      margin-bottom: 6px;
+    }
+
+    .contact {
+      padding: 70px 0;
+    }
+
+    .contact-box {
+      background: #222;
+      color: white;
+      padding: 40px;
+      border-radius: 28px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    .contact-box p {
+      color: #ddd;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 28px;
+    }
+
+    .contact-item {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 20px;
+      border-radius: 20px;
+    }
+
+    .contact-item strong {
+      display: block;
+      margin-top: 8px;
+      font-size: 18px;
+      color: white;
+      word-break: break-word;
+    }
+
+    @media (max-width: 900px) {
+      .hero,
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h2 {
+        font-size: 38px;
+      }
+
+      .menu {
+        display: none;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <h1>Galeria Ime</h1>
+        <p>Piktura origjinale dhe porosi artistike</p>
+      </div>
+      <nav class="menu" aria-label="Navigimi kryesor">
+        <a href="#koleksioni">Koleksioni</a>
+        <a href="#rreth">Rreth meje</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="container hero">
+      <div>
+        <p class="eyebrow">Art që flet me ngjyra</p>
+        <h2>Reklamo pikturat e tua me një faqe elegante online</h2>
+        <p>
+          Kjo faqe është ideale për të prezantuar pikturat e tua, për të tërhequr klientë të rinj
+          dhe për të shfaqur stilin tënd artistik në mënyrë profesionale.
+        </p>
+        <div class="buttons">
+          <a href="#koleksioni" class="btn btn-dark">Shiko koleksionin</a>
+          <a href="#kontakt" class="btn btn-light">Më kontakto</a>
+        </div>
+      </div>
+      <div>
+        <img
+          src="https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?auto=format&fit=crop&w=1400&q=80"
+          alt="Pikturë artistike"
+        />
+      </div>
+    </section>
+
+    <section id="koleksioni" class="container gallery">
+      <div class="section-title">
+        <p>Koleksioni</p>
+        <h3>Pikturat e mia</h3>
+      </div>
+
+      <div class="cards">
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=1200&q=80" alt="Piktura Drita e Mëngjesit" />
+          <div class="card-content">
+            <span class="price">€450</span>
+            <h4>Drita e Mëngjesit</h4>
+            <p class="meta">Akrilik në kanavacë</p>
+            <p class="meta">80 x 60 cm</p>
+            <button type="button">Kërko informacion</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?auto=format&fit=crop&w=1200&q=80" alt="Piktura Ngjyrat e Qytetit" />
+          <div class="card-content">
+            <span class="price">€700</span>
+            <h4>Ngjyrat e Qytetit</h4>
+            <p class="meta">Teknikë mikse</p>
+            <p class="meta">90 x 90 cm</p>
+            <button type="button">Kërko informacion</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1578926375605-eaf7559b1458?auto=format&fit=crop&w=1200&q=80" alt="Piktura Ëndërr Blu" />
+          <div class="card-content">
+            <span class="price">€320</span>
+            <h4>Ëndërr Blu</h4>
+            <p class="meta">Akvarel</p>
+            <p class="meta">70 x 50 cm</p>
+            <button type="button">Kërko informacion</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="rreth" class="about">
+      <div class="container about-grid">
+        <div>
+          <div class="section-title">
+            <p>Rreth meje</p>
+            <h3>Arti im është mënyra ime për të treguar histori</h3>
+          </div>
+          <p class="about-text">
+            Jam një artiste që krijoj punime me emocione, tekstura dhe ngjyra. Kjo faqe mund
+            të përdoret për të treguar stilin tënd, ekspozitat, porositë dhe veprat në shitje.
+          </p>
+
+          <div class="stats">
+            <div class="stat">
+              <h4>40+</h4>
+              <p>Punime të krijuara</p>
+            </div>
+            <div class="stat">
+              <h4>12</h4>
+              <p>Klientë privatë</p>
+            </div>
+            <div class="stat">
+              <h4>5</h4>
+              <p>Ekspozita</p>
+            </div>
+          </div>
+        </div>
+        <div>
+          <img
+            src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=1200&q=80"
+            alt="Studio artistike"
+          />
+        </div>
+      </div>
+    </section>
+
+    <section id="kontakt" class="contact container">
+      <div class="contact-box">
+        <div class="section-title">
+          <p>Kontakt</p>
+          <h3>Le të flasim për pikturën tënde të preferuar</h3>
+        </div>
+        <p>Për porosi, bashkëpunime ose blerje, më kontakto në email ose rrjete sociale.</p>
+
+        <div class="contact-grid">
+          <div class="contact-item">
+            <span>Email</span>
+            <strong>arti@galeriaime.com</strong>
+          </div>
+          <div class="contact-item">
+            <span>Instagram</span>
+            <strong>@galeriaime</strong>
+          </div>
+          <div class="contact-item">
+            <span>Telefon</span>
+            <strong>+355 69 000 0000</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!--
+  TEST:
+  1. Ruaje si index.html dhe hape direkt në browser: duhet të hapet pa error.
+  2. Publikoje në GitHub Pages: duhet të shfaqet si website statik.
+  3. Klikimi te menuja duhet të bëjë scroll te seksionet përkatëse.
+  4. Në ekran të vogël (<900px), layout duhet të bëhet me 1 kolonë dhe menuja të fshihet.
+  5. Duhet të shfaqen 3 karta pikturash me imazh, titull, çmim dhe përshkrim.
+  6. Të gjitha imazhet duhet të kenë atribut alt.
+  -->
+</body>
+</html>
